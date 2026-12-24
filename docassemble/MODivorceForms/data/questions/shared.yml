@@ -793,19 +793,19 @@ validation code: |
   if x.county_length_of_residence_choice == 'less_than_4':
     if x.mo_length_of_residence_choice == 'less_than_4':
       if x.county_length_of_residence_days > x.mo_length_of_residence_days:
-        validation_error("Your residency in Missouri must be at least as long as your residency in a Missouri county.")
+        validation_error("Your residency in the state must be at least as long as your residency in the county.")
   elif x.county_length_of_residence_choice == 'more_than_4':
     if x.mo_length_of_residence_choice == 'less_than_4':
-      validation_error("Your residency in Missouri must be at least as long as your residency in a Missouri county.")
+      validation_error("Your residency in the state must be at least as long as your residency in the county.")
     elif x.mo_length_of_residence_choice == 'more_than_4':
       if x.county_length_of_residence_months > x.mo_length_of_residence_months:
-        validation_error("Your residency in Missouri must be at least as long as your residency in a Missouri county.")
+        validation_error("Your residency in the state must be at least as long as your residency in the county.")
   elif x.county_length_of_residence_choice == 'year':
     if x.mo_length_of_residence_choice == 'less_than_4' or x.mo_length_of_residence_choice == 'more_than_4':
-      validation_error("Your residency in Missouri must be at least as long as your residency in a Missouri county.")
+      validation_error("Your residency in the state must be at least as long as your residency in the county.")
     else:
       if x.county_length_of_residence_years > x.mo_length_of_residence_years:
-        validation_error("Your residency in Missouri must be at least as long as your residency in a Missouri county.")
+        validation_error("Your residency in the state must be at least as long as your residency in the county.")
   if x.mo_length_of_residence_choice != "less_than_4" or x.mo_length_of_residence_days >= 90:
     x.resident_for_90_days = True
   else:
@@ -4274,7 +4274,7 @@ code: |
   for asset_list in [real_estate,vehicles, bank_assets, securities, personal_goods, retirement_accounts, life_insurance, interests_in_trust, interest_in_contract, interest_in_litigation, farm, debts_owed_to_you, businesses, other_assets]:
     for item in asset_list:
       joint_assets.append(item)
-      if not defined('joint_assets[-1].source'):
+      if not hasattr(joint_assets[-1], 'source'):
         joint_assets[-1].source = asset_list.instanceName
       elif joint_assets[-1].source == "other":
         joint_assets[-1].source = asset_list.instanceName + "_other"
@@ -4357,7 +4357,7 @@ code: |
       if item.is_amount_owed and not item in secured_debts.complete_elements():
         secured_debts.append(item)
         item.already_included = True
-        if not defined('secured_debts[-1].source'):
+        if not hasattr(secured_debts[-1],'source'):
           secured_debts[-1].source = debt_list.instanceName
   secured_debts.gathered = True
 ---
@@ -5389,7 +5389,7 @@ table: x.benefits_table
 rows: x.benefits
 columns:
   - Source: |
-      row_item.display_name if defined("row_item.source") else ""
+      row_item.display_name
   - Public assistance per month: |
       currency(row_item.total(times_per_year=12))
 edit:
