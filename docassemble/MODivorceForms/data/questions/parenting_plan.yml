@@ -73,13 +73,13 @@ id: legal custody template
 template: legal_custody_template
 subject: What is legal custody?
 content: |
-  Legal custody refers to decision-making authority related to health, education, and general welfare of the chi
+  Legal custody refers to decision-making authority related to health, education, and general welfare of the child/ren.
 ---
 id: physical custody template
 template: physical_custody_template
 subject: What is physical custody?
 content: |
-  Physical custody refers to the time spent with each par
+  Physical custody refers to the time spent with each parent. 
 ---
 id: parenting plan A author other object
 objects: 
