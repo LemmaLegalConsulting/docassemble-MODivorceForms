@@ -79,7 +79,7 @@ attachment:
       - "marriage_number_children_awarded_no_children": ${ "" } 
       - "marriage_child_support_awarded_to_none": ${ "" } 
       - "marriage_decree_county": ${ case.county } 
-      - "marriage_decree_court": ${ case.court } 
+      - "marriage_decree_court": ${ showifdef('case.court_name') } 
       - "marriage_decree_certifying_office": ${ case.certifying_office } 
       - "users1_race_white": ${ users[0].race == "White" } 
       - "users1_last_marriage_ended_death": ${ users[0].last_marriage_end == "Death" } 

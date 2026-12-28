@@ -12,18 +12,19 @@ metadata:
   can_I_use_this_form: |
     If you are a Missouri resident, you can use this interview to prepare forms for a divorce.
   before_you_start: |
-    This interview will help you ask the court for a Certificate of dissolution of marriage.
+    This interview will help you prepare the forms to file for a divorce (dissolution of marriage) in Missouri, or to respond if your spouse has already filed.
     
     Before you get started, please gather:
     
-    1. 
-    1. 
-    1. 
+    1. The date and place of your marriage, and the date you separated
+    1. Contact information for your spouse, and your children's information if you have children together
+    1. Information about income, monthly expenses, property and debts for you and your spouse
+    1. Your case number, if a case has already been filed
     
     When you are finished, you will need to:
     
-    1. 
-    1.
+    1. Print, sign (in front of a notary where required) and file your forms with the court
+    1. Have your spouse served with the papers, if you are the one filing
   maturity: production
   estimated_completion_minutes: 10
   estimated_completion_delta: 5
@@ -806,7 +807,7 @@ continue button field: personal_jurisdiction_warning
 id: personal_jurisdiction_warning for respondent
 question: No personal jurisdiction
 subquestion: |
-  If your do not live in Missouri currently, and you and your spouse did not live together in Missouri, then the court will not have personal jurisdiction over you.  This means the court can not make you pay maintenance or child support.  
+  If you do not live in Missouri currently, and you and your spouse did not live together in Missouri, then the court will not have personal jurisdiction over you.  This means the court can not make you pay maintenance or child support.  
   
   You may want to consider talking to a lawyer if your spouse is asking the court for maintenance or child support that you don't agree with.
 continue button field: respondent_personal_jurisdiction_warning

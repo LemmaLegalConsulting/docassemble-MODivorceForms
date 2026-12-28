@@ -92,7 +92,7 @@ attachment:
 id: Petition for Dissolution of Marriage attachment
 attachment:
   name: Petition for Dissolution of Marriage
-  filename: petition{ "" if i == "redacted" else "_unredacted" }
+  filename: petition${ "" if i == "redacted" else "_unredacted" }
   variable name: petition_attachment[i][j]
   skip undefined: True
   pdf template file: petition.pdf

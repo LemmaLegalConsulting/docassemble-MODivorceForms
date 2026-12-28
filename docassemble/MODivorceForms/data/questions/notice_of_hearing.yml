@@ -22,11 +22,6 @@ code: |
 objects:
   - notice_of_hearing_attachment: ALDocument.using(title="Notice of Hearing", filename="notice_of_hearing", has_addendum=False, )
 ---
-# Bundles group the ALDocuments into separate downloads, such as for court and for the user
-objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[mo_divorce_forms_Post_interview_instructions, notice_of_hearing_attachment], filename="mo_divorce_forms", title="All forms to download for your records", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=[notice_of_hearing_attachment],  filename="mo_divorce_forms", title="All forms to deliver to court", enabled=True)
----
 code: |
   notice_of_hearing_attachment.enabled = True
 ---
