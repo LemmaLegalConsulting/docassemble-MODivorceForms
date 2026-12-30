@@ -2517,7 +2517,7 @@ columns:
   - Description: |
       row_item.description_template
   - Market value: |
-      currency(row_item.market_value) if defined("row_item.market_value") else ""
+      currency(row_item.market_value) if hasattr(row_item, "market_value") else ""
   - Marital property?:  row_item.marital_property
   - Party with possession?: row_item.has_possession
   - Property awarded to: row_item.recommended_award
@@ -2531,7 +2531,7 @@ columns:
   - Description: |
       row_item.loan_description_template
   - Balance: |
-      currency(row_item.balance) if defined("row_item.balance") else ""
+      currency(row_item.balance) if hasattr(row_item, "balance") else ""
   - Monthly payment: currency(row_item.monthly_payment)
   - Security for debt: row_item.security
   - Marital property?:  row_item.marital_property
